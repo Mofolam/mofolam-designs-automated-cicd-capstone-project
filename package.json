@@ -1,15 +1,16 @@
-
 {
   "name": "mofolam-designs-automated-cicd-capstone-project",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "test": "vitest run",
-    "preview": "vite preview"
+  
+"scripts": {
+  "dev": "vite",
+  "build": "vite build",
+  "lint": "eslint .",
+  "test": "vitest run",
+  "test:e2e": "playwright test",
+  "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -17,6 +18,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
