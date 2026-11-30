@@ -1,3 +1,4 @@
+
 name: Mofolam Designs CI Pipeline
 
 on:
@@ -11,9 +12,14 @@ on:
 permissions:
   contents: read
 
+# Cancel older runs when new code is pushed to the same branch
+concurrency:
+  group: mofolam-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-and-test:
-    name: Build and Test React Application
+    name: Build, Test and Scan Application
     runs-on: ubuntu-latest
 
     steps:
@@ -29,6 +35,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Run npm security audit
+        run: npm audit --audit-level=high
+
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
@@ -43,3 +52,23 @@ jobs:
 
       - name: Build application
         run: npm run build
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: mofolam-designs:${{ github.sha }}
+
+      - name: Scan Docker image with Trivy
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: mofolam-designs:${{ github.sha }}
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
