@@ -64,7 +64,7 @@ jobs:
           tags: mofolam-designs:${{ github.sha }}
 
       - name: Scan Docker image with Trivy
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@0.36.0
         with:
           image-ref: mofolam-designs:${{ github.sha }}
           format: table
